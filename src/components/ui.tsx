@@ -1,35 +1,21 @@
 import { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, space } from '../theme';
 
-export function Screen({
-  title,
-  onBack,
-  children,
-}: {
-  title?: string;
-  onBack?: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <View style={styles.screen}>
-      {onBack && (
-        <View style={styles.header}>
-          <Pressable
-            onPress={onBack}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            style={({ pressed }) => [styles.back, pressed && { opacity: 0.6 }]}
-          >
-            <Text style={styles.backText}>‹ Back</Text>
-          </Pressable>
-          {title && <Text style={styles.headerTitle}>{title}</Text>}
-        </View>
-      )}
-      <ScrollView contentContainerStyle={styles.content}>{children}</ScrollView>
-    </View>
-  );
+export function Screen({ children }: { children: ReactNode }) {
+  return <ScrollView style={styles.screen} contentContainerStyle={styles.content}>{children}</ScrollView>;
+}
+
+export function SectionTitle({ children }: { children: ReactNode }) {
+  return <Text style={styles.sectionTitle}>{children}</Text>;
+}
+
+export async function openUrl(url: string) {
+  try {
+    await Linking.openURL(url);
+  } catch {
+    Alert.alert('Could not open link', url);
+  }
 }
 
 export function Card({
@@ -76,17 +62,7 @@ export const text = StyleSheet.create({
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: space.md,
-    paddingVertical: space.sm,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
-  },
-  back: { paddingVertical: space.xs, paddingRight: space.md },
-  backText: { color: colors.accent, fontSize: 17 },
-  headerTitle: { color: colors.text, fontSize: 17, fontWeight: '600' },
+  sectionTitle: { color: colors.muted, fontSize: 13, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', marginTop: space.sm },
   content: { padding: space.md, gap: space.md, paddingBottom: space.xl },
   card: {
     backgroundColor: colors.card,
