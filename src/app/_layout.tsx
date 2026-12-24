@@ -9,22 +9,18 @@ export default function RootLayout() {
         screenOptions={{
           headerStyle: { backgroundColor: colors.bg },
           headerTintColor: colors.accent,
-          headerTitleStyle: { color: colors.text },
+          headerTitleStyle: { color: colors.text, fontWeight: '700' },
           headerShadowVisible: false,
+          headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: colors.bg },
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="about" options={{ title: 'About' }} />
-        <Stack.Screen name="skills" options={{ title: 'Skills' }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="work/[category]" options={{ title: 'Work' }} />
+        <Stack.Screen name="experience/[id]" options={{ title: 'Experience' }} />
+        <Stack.Screen name="about" options={{ title: 'About me' }} />
+        <Stack.Screen name="skills" options={{ title: 'Skills & tools' }} />
         <Stack.Screen name="services" options={{ title: 'Services' }} />
-        <Stack.Screen name="projects/index" options={{ title: 'Projects' }} />
-        <Stack.Screen name="projects/[id]" options={{ title: 'Project' }} />
-        <Stack.Screen name="experience/index" options={{ title: 'Experience' }} />
-        <Stack.Screen name="experience/[id]" options={{ title: 'Role' }} />
-        <Stack.Screen name="education" options={{ title: 'Education & Certifications' }} />
-        <Stack.Screen name="achievements" options={{ title: 'Achievements' }} />
-        <Stack.Screen name="contact" options={{ title: 'Contact' }} />
       </Stack>
       <StatusBar style="light" />
     </>

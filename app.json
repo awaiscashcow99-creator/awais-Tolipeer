@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Portfolio",
+    "name": "Awais Rasheed",
     "slug": "portfolio",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -26,6 +26,6 @@
       "expo-web-browser"
     ],
     "scheme": "portfolio",
-    "backgroundColor": "#0F172A"
+    "backgroundColor": "#0B0B10"
   }
 }
