@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { CategoryTile, Screen, VideoRow, openUrl, text } from '../../components/ui';
+import { CategoryTile, Glass, GlassPressable, Screen, VideoRow, openUrl, text } from '../../components/ui';
 import { DRIVE_PORTFOLIO, categories, videos } from '../../data/portfolio';
 import { colors, radius, space } from '../../theme';
 
@@ -18,10 +18,11 @@ export default function Work() {
 
   return (
     <Screen>
-      <Text style={text.muted}>
-        {videos.length} videos across {categories.length} categories. Tap a category, or search by brand or topic.
+      <Text style={text.eyebrow}>
+        {videos.length} clips · {categories.length} sequences · tap any clip to watch with sound
       </Text>
 
+      <Glass radius={radius.pill}>
       <View style={styles.search}>
         <Ionicons name="search" size={18} color={colors.muted} />
         <TextInput
@@ -40,6 +41,7 @@ export default function Work() {
           </Pressable>
         ) : null}
       </View>
+      </Glass>
 
       {q ? (
         <>
@@ -69,15 +71,12 @@ export default function Work() {
               />
             ))}
           </View>
-          <Pressable
-            onPress={() => openUrl(DRIVE_PORTFOLIO)}
-            accessibilityRole="button"
-            accessibilityLabel="Open full portfolio on Google Drive"
-            style={({ pressed }) => [styles.drive, pressed && { backgroundColor: colors.surfaceHigh }]}
-          >
-            <Ionicons name="logo-google" size={18} color={colors.text} />
-            <Text style={text.h3}>Open full portfolio on Google Drive</Text>
-          </Pressable>
+          <GlassPressable onPress={() => openUrl(DRIVE_PORTFOLIO)} accessibilityLabel="Open full portfolio on Google Drive">
+            <View style={styles.drive}>
+              <Ionicons name="logo-google" size={18} color={colors.text} />
+              <Text style={text.h3}>Full videos on Google Drive ↗</Text>
+            </View>
+          </GlassPressable>
         </>
       )}
     </Screen>
@@ -89,26 +88,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
-    backgroundColor: colors.surface,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
     paddingHorizontal: space.md,
-    minHeight: 48,
+    minHeight: 50,
   },
   input: { flex: 1, color: colors.text, fontSize: 15, paddingVertical: 12 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   cell: { width: '48.5%', flexGrow: 1 },
-  drive: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.sm,
-    padding: space.md,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderStyle: 'dashed',
-  },
+  drive: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, padding: space.md },
   empty: { alignItems: 'center', gap: space.sm, paddingVertical: space.xl },
 });

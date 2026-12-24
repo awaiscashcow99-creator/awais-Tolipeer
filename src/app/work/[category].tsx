@@ -3,9 +3,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Button, Chip, Screen, VideoRow, openUrl, text } from '../../components/ui';
+import { Button, Chip, Glass, Screen, VideoRow, openUrl, text } from '../../components/ui';
 import { categories, videos } from '../../data/portfolio';
-import { radius, space } from '../../theme';
+import { fonts, radius, space } from '../../theme';
 
 export default function CategoryScreen() {
   const { category } = useLocalSearchParams<{ category: string }>();
@@ -26,12 +26,16 @@ export default function CategoryScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: cat.title }} />
-      <LinearGradient colors={cat.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.header}>
-        <Ionicons name={cat.icon} size={30} color="#fff" />
-        <Text style={[text.h1, { color: '#fff' }]}>{cat.title}</Text>
+      <View style={styles.headerWrap}>
+      <LinearGradient colors={cat.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      <Glass radius={radius.lg} intensity={20} style={StyleSheet.absoluteFill} />
+      <View style={styles.header}>
+        <Ionicons name={cat.icon} size={30} color="#2B2622" />
+        <Text style={text.h1}>{cat.title}</Text>
         <Text style={styles.headerText}>{cat.blurb}</Text>
-        <Text style={styles.headerCount}>{list.length} videos · tap any to play</Text>
-      </LinearGradient>
+        <Text style={styles.headerCount}>{list.length} CLIPS · TAP ANY TO WATCH WITH SOUND</Text>
+      </View>
+      </View>
 
       {clientsHere.length > 2 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
@@ -42,8 +46,8 @@ export default function CategoryScreen() {
         </ScrollView>
       ) : null}
 
-      {shown.map((v) => (
-        <VideoRow key={v.id} video={v} />
+      {shown.map((v, i) => (
+        <VideoRow key={v.id} video={v} index={i} />
       ))}
 
       <View style={{ flexDirection: 'row', marginTop: space.sm }}>
@@ -54,8 +58,9 @@ export default function CategoryScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { borderRadius: radius.lg, padding: space.lg, gap: space.sm },
-  headerText: { color: 'rgba(255,255,255,0.92)', fontSize: 15, lineHeight: 22 },
-  headerCount: { color: 'rgba(255,255,255,0.8)', fontSize: 13, fontWeight: '600', marginTop: space.xs },
+  headerWrap: { borderRadius: radius.lg, overflow: 'hidden' },
+  header: { padding: space.lg, gap: space.sm },
+  headerText: { color: '#2B2622', fontSize: 15, lineHeight: 22 },
+  headerCount: { color: '#2B2622', fontSize: 11, fontFamily: fonts.mono, fontWeight: '700', letterSpacing: 1, marginTop: space.xs },
   filters: { gap: space.sm },
 });

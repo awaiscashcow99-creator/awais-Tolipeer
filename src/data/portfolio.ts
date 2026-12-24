@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // Portfolio content for M Awais Rasheed.
-// Sources: CV (Google Drive, Oct 2026) and the Drive portfolio folder.
+// Sources: CV (Nov 2026), Canva portfolio and the Drive portfolio folder.
 // Edit anything here — every screen reads from this file.
 // ─────────────────────────────────────────────────────────────
 import type { ComponentProps } from 'react';
@@ -12,15 +12,25 @@ export const DRIVE_PORTFOLIO = 'https://drive.google.com/drive/folders/1Y8qie-Pd
 export const driveVideo = (id: string) => `https://drive.google.com/file/d/${id}/view`;
 
 export const profile = {
-  name: 'M Awais Rasheed',
+  name: 'Awais Rasheed',
+  fullName: 'Muhammad Awais Rasheed',
   firstName: 'Awais',
   title: 'Video Editor · Videographer · Content Creator',
-  location: 'Rawalpindi, Pakistan',
-  tagline: 'Cinematic edits, motion graphics and scroll-stopping content for brands.',
+  location: 'Rawalpindi, Punjab, Pakistan',
+  tagline: 'Cinematic Video Editing, Visual Storytelling, Creative DOP, Graphic Designing',
   about: [
-    'Creative and detail-oriented Video Editor and Content Creator with 4+ years of experience in cinematic editing, videography, motion graphics and commercial content production.',
-    'I create engaging digital content for healthcare, hospitality, real estate, food brands, marketing agencies and social media — from planning and shooting to the final grade and sound.',
-    'Experienced in Adobe Premiere Pro, After Effects, storytelling, colour grading and complete post-production workflows.',
+    'I’m a multidisciplinary visual creator passionate about cinematic storytelling and high-impact content creation. I craft engaging visual experiences through video editing, cinematic filmmaking, photography, drone operation, colour grading and VFX, transforming raw ideas into visually compelling stories that connect with audiences.',
+    'With 6+ years of experience in cinematic editing, videography, motion graphics and commercial content production, I create engaging digital content for healthcare, hospitality, marketing agencies and social media platforms.',
+    'When not editing, I explore cinematic visuals, photography and drone filmmaking to discover fresh inspiration for future creative projects.',
+  ],
+  focus: 'Editing, Shooting, Grading & Designing',
+  industries: [
+    { emoji: '🏠', label: 'Real Estate' },
+    { emoji: '🍔', label: 'Food' },
+    { emoji: '🩺', label: 'Healthcare' },
+    { emoji: '🎉', label: 'Events & Brands' },
+    { emoji: '🤖', label: 'AI Ads' },
+    { emoji: '😂', label: 'Comic Videos' },
   ],
   languages: [
     { name: 'English', level: 'Fluent' },
@@ -29,9 +39,9 @@ export const profile = {
 };
 
 export const stats = [
-  { value: '4+', label: 'Years' },
+  { value: '6+', label: 'Years' },
   { value: '75+', label: 'Videos' },
-  { value: '8', label: 'Teams & brands' },
+  { value: '15+', label: 'Brands' },
 ];
 
 export type Category = {
@@ -44,12 +54,12 @@ export type Category = {
 };
 
 export const categories: Category[] = [
-  { id: 'reels', title: 'Shorts & Reels', blurb: 'Vertical content built for Instagram, TikTok and YouTube Shorts.', icon: 'phone-portrait', gradient: ['#F43F5E', '#7C3AED'], folder: 'https://drive.google.com/drive/folders/1yAkqyJM4olghmChvEwDRFbWuMSu-KStJ' },
-  { id: 'ads', title: 'Ads, UGC & Long-Form', blurb: 'DVCs, UGC scripts, explainers and event films.', icon: 'megaphone', gradient: ['#F59E0B', '#EF4444'], folder: 'https://drive.google.com/drive/folders/18T-XoovumWyLPijcimF9gGJxChyoklOh' },
-  { id: 'commercials', title: 'Commercials & Teasers', blurb: 'Food, product and real-estate launch spots.', icon: 'film', gradient: ['#10B981', '#0EA5E9'], folder: DRIVE_PORTFOLIO },
-  { id: 'motion3d', title: '3D Titles & Map Animation', blurb: '3D titles, effects and animated site maps.', icon: 'cube', gradient: ['#6366F1', '#06B6D4'], folder: 'https://drive.google.com/drive/folders/1vY7Px7pJCNiXpU3hOFHyKQblT0xagy-Q' },
-  { id: 'talking', title: 'Talking Head & Motion Graphics', blurb: 'Personal-brand edits with animated captions and graphics.', icon: 'mic', gradient: ['#EC4899', '#F97316'], folder: 'https://drive.google.com/drive/folders/1ZxRTQg_F4wprXwecxFLt2RaiPVMwJ0lt' },
-  { id: 'health', title: 'Healthcare', blurb: 'Clinic promos, treatments, doctor profiles and testimonials.', icon: 'medkit', gradient: ['#14B8A6', '#3B82F6'], folder: 'https://drive.google.com/drive/folders/1CjTX1m2rGYcKT1eY0242olMshelyoPXA' },
+  { id: 'reels', title: 'Shorts & Reels', blurb: 'Vertical content built for Instagram, TikTok and YouTube Shorts.', icon: 'phone-portrait', gradient: ['#C4502E', '#E2A84A'], folder: 'https://drive.google.com/drive/folders/1yAkqyJM4olghmChvEwDRFbWuMSu-KStJ' },
+  { id: 'ads', title: 'Ads, UGC & Long-Form', blurb: 'DVCs, UGC scripts, explainers and event films.', icon: 'megaphone', gradient: ['#3A3532', '#6B5E52'], folder: 'https://drive.google.com/drive/folders/18T-XoovumWyLPijcimF9gGJxChyoklOh' },
+  { id: 'commercials', title: 'Commercials & Teasers', blurb: 'Food, product and real-estate launch spots.', icon: 'film', gradient: ['#E2A84A', '#C98A2E'], folder: DRIVE_PORTFOLIO },
+  { id: 'motion3d', title: '3D Titles & Map Animation', blurb: '3D titles, effects and animated site maps.', icon: 'cube', gradient: ['#7A8B3C', '#A3A85A'], folder: 'https://drive.google.com/drive/folders/1vY7Px7pJCNiXpU3hOFHyKQblT0xagy-Q' },
+  { id: 'talking', title: 'Talking Head & Motion Graphics', blurb: 'Personal-brand edits with animated captions and graphics.', icon: 'mic', gradient: ['#8C3B2A', '#C4502E'], folder: 'https://drive.google.com/drive/folders/1ZxRTQg_F4wprXwecxFLt2RaiPVMwJ0lt' },
+  { id: 'health', title: 'Healthcare', blurb: 'Clinic promos, treatments, doctor profiles and testimonials.', icon: 'medkit', gradient: ['#5B6E78', '#8EA3AD'], folder: 'https://drive.google.com/drive/folders/1CjTX1m2rGYcKT1eY0242olMshelyoPXA' },
 ];
 
 export type Video = { id: string; category: string; title: string; client: string };
@@ -140,15 +150,30 @@ export type Job = {
   period: string;
   current: boolean;
   points: string[];
+  keyProjects?: string[];
 };
 
 export const experience: Job[] = [
   {
+    id: 'floret',
+    role: 'Video Editor & Motion Graphics',
+    company: 'Floret Capitals Pvt. Ltd',
+    period: '2026 – Present',
+    current: true,
+    points: [
+      'Edited professional talking-head videos and financial-market content for digital platforms.',
+      'Created engaging, dynamic captions and typography animations to boost engagement and retention.',
+      'Designed motion graphics, animated text, visual callouts and transitions to simplify financial concepts.',
+      'Enhanced storytelling through B-roll integration, sound design and professional pacing.',
+      'Maintained consistent visual branding and high-quality standards across social media content.',
+    ],
+  },
+  {
     id: 'ops-pro',
     role: 'Video Editor & Videographer',
     company: 'OPS Pro Digital Marketing Agency',
-    period: '2025 – Present',
-    current: true,
+    period: '2025 – 2026',
+    current: false,
     points: [
       'Produced cinematic promotional videos, documentaries and social media reels for brands and clients.',
       'Shot interviews, behind-the-scenes footage and commercial content.',
@@ -159,24 +184,15 @@ export const experience: Job[] = [
     id: 'neemopani',
     role: 'Videographer & Video Editor',
     company: 'Neemopani Production',
-    period: '2024 – Present',
-    current: true,
+    period: '2024 – 2025',
+    current: false,
     points: [
-      'Created cinematic edits and branded social media content.',
-      'Managed shooting, editing and post-production workflows independently.',
+      'Produced end-to-end video content for client brands across hospitality, tourism and technology.',
+      'Managed the complete workflow: pre-production, videography, lighting, directing, editing, colour grading, motion graphics and delivery.',
+      'Created podcasts, multi-camera interviews, corporate films, branded content and commercials.',
+      'Delivered content optimised for YouTube, Instagram, Facebook, LinkedIn and other platforms.',
     ],
-  },
-  {
-    id: 'hellosalam',
-    role: 'Videographer / Director / Editor',
-    company: 'HelloSalam',
-    period: '2024 – Present',
-    current: true,
-    points: [
-      'Managed complete content production from planning to final editing.',
-      'Produced digital media for campaigns, corporate projects and events.',
-      'Handled podcast shoots, multi-camera setups and long-form editing.',
-    ],
+    keyProjects: ['HelloSalam — Travel & Tourism, Podcast', 'E-Square Hotels — Hospitality', 'Max Holdings — IT & Corporate'],
   },
   {
     id: 'ar-clinics',
@@ -185,19 +201,9 @@ export const experience: Job[] = [
     period: '2024 – 2025',
     current: false,
     points: [
-      'Created testimonial videos and clinic promotional campaigns.',
-      'Edited videos optimised for YouTube and digital marketing.',
-    ],
-  },
-  {
-    id: 'e-square',
-    role: 'Videographer & Video Editor',
-    company: 'E-Square Hotels',
-    period: '2024 – 2025',
-    current: false,
-    points: [
-      'Produced storytelling advertisements and hotel promotional campaigns.',
-      'Directed on-site shoots and managed lighting and staging.',
+      'Produced testimonial videos, promotional campaigns and healthcare-focused digital content.',
+      'Collaborated with the marketing team on content that strengthened the clinic’s online presence.',
+      'Delivered content optimised for YouTube, Instagram, Facebook, LinkedIn and other platforms.',
     ],
   },
   {
@@ -206,32 +212,17 @@ export const experience: Job[] = [
     company: 'D Watson',
     period: '2021 – 2023',
     current: false,
-    points: [
-      'Produced digital content and commercial photography for social platforms.',
-      'Edited campaigns and promotional media for multiple outlets.',
-    ],
+    points: ['Produced digital content and commercial photography for social media platforms.'],
   },
   {
     id: 'oladoc',
-    role: 'Video Creator & Editor',
-    company: 'Oladoc YouTube Channel',
+    role: 'YouTube Video Creator & Editor',
+    company: 'Oladoc',
     period: '2021 – 2023',
     current: false,
     points: [
       'Edited healthcare interviews and infotainment content for YouTube.',
       'Produced promotional videos for pharmaceutical brands including Sensodyne and Parodontax.',
-    ],
-  },
-  {
-    id: 'freelance',
-    role: 'Video Editor & Content Creator',
-    company: 'Freelance Projects',
-    period: '2019 – 2022',
-    current: false,
-    points: [
-      'Worked with restaurants, clinics, brands and corporate clients.',
-      'Produced event coverage, VFX edits, animations and promotional commercials.',
-      'Created product shoots and cinematic storytelling content for social media.',
     ],
   },
 ];
@@ -269,27 +260,36 @@ export const tools = [
 ];
 
 export const services: { title: string; icon: IconName; description: string }[] = [
-  { title: 'Video Editing', icon: 'film', description: 'Cinematic edits, reels, ads and long-form YouTube content with colour grading and sound design.' },
-  { title: 'Videography', icon: 'videocam', description: 'On-site shoots: interviews, products, events and behind-the-scenes, with lighting and staging.' },
-  { title: 'Motion Graphics', icon: 'sparkles', description: 'Animated titles, captions, 3D maps and brand graphics that keep viewers watching.' },
-  { title: 'Podcast Production', icon: 'mic', description: 'Multi-camera podcast shoots and complete long-form editing.' },
+  { title: 'Video Production', icon: 'videocam', description: 'End-to-end shoots — pre-production, lighting, directing and multi-cam setups for podcasts, interviews and commercials.' },
+  { title: 'Video Editing & Motion Graphics', icon: 'film', description: 'Cinematic edits, reels, talking-head videos and ads with animated captions, tracking and motion graphics.' },
+  { title: 'Brand Identity & Design', icon: 'color-palette', description: 'Consistent visual branding and graphic design across every piece of content.' },
+  { title: 'Photography & Cinematography', icon: 'aperture', description: 'Product shoots, commercial photography and cinematic footage, including drone shots.' },
+  { title: 'Content Creation', icon: 'sparkles', description: 'Trend-based, viral-style social content — food reels, creative reels and AI-assisted edits.' },
 ];
 
+export const expertise = ['Video Editing', 'Sound Design', 'Social Media Reels', 'Colour Grading', 'Tracking', 'Commercial Production', 'Motion Graphics'];
+
 export const clients = [
+  'Floret Capitals',
   'OPS Pro',
-  'HelloSalam',
   'Neemopani',
-  'AR Clinics',
+  'HelloSalam',
   'E-Square Hotels',
+  'Max Holdings',
+  'AR Clinics',
   'D Watson',
   'Oladoc',
   'Sensodyne',
   'Parodontax',
-  'Regal',
+  'Agro Excellence',
   'Golden Woods',
-  'Lake Vista',
-  'Solar Guard',
+  'Saladin',
   'Z2 Eat',
+  'Solar Guard',
+  'WAM',
+  'Regal',
+  'Complete Care',
+  'PakLite',
 ];
 
 export const education = [
@@ -297,12 +297,14 @@ export const education = [
   { degree: 'IT & Web Development Course', school: 'Buraq Institute', period: '2019' },
 ];
 
-export type ContactLink = { id: string; label: string; value: string; url: string; icon: IconName };
+export type ContactLink = { id: string; label: string; value: string; url: string; icon: IconName; copy?: string };
 
 export const contacts: ContactLink[] = [
-  { id: 'whatsapp', label: 'WhatsApp', value: '+92 349 3759237', url: 'https://wa.me/923493759237', icon: 'logo-whatsapp' },
-  { id: 'phone', label: 'Call', value: '+92 349 3759237', url: 'tel:+923493759237', icon: 'call' },
-  { id: 'email', label: 'Email', value: 'rasheedawais39@gmail.com', url: 'mailto:rasheedawais39@gmail.com', icon: 'mail' },
-  { id: 'linkedin', label: 'LinkedIn', value: 'M Awais Rasheed', url: 'https://www.linkedin.com/in/m-awais-rasheed-7816141b3', icon: 'logo-linkedin' },
-  { id: 'drive', label: 'Full portfolio', value: 'Google Drive · all videos', url: DRIVE_PORTFOLIO, icon: 'folder-open' },
+  { id: 'whatsapp', label: 'WhatsApp', value: '0349 3759237', url: 'https://wa.me/923493759237', icon: 'logo-whatsapp' },
+  { id: 'phone', label: 'Phone', value: '0349 3759237', url: 'tel:+923493759237', icon: 'call', copy: '0349 3759237' },
+  { id: 'email', label: 'Email', value: 'rasheedawais39@gmail.com', url: 'mailto:rasheedawais39@gmail.com', icon: 'mail', copy: 'rasheedawais39@gmail.com' },
+  { id: 'linkedin', label: 'LinkedIn', value: 'linkedin.com/in/m-awais-rasheed', url: 'https://www.linkedin.com/in/m-awais-rasheed', icon: 'logo-linkedin' },
+  { id: 'drive', label: 'Full videos on Google Drive', value: 'Every project, full length', url: DRIVE_PORTFOLIO, icon: 'folder-open' },
+  { id: 'web1', label: 'Portfolio website', value: 'canva.link/z7j36j6zjnygv0s', url: 'https://canva.link/z7j36j6zjnygv0s', icon: 'globe-outline' },
+  { id: 'web2', label: 'Portfolio website (alt)', value: 'canva.link/krmrqt49r0yr025', url: 'https://canva.link/krmrqt49r0yr025', icon: 'globe-outline' },
 ];

@@ -33,6 +33,19 @@ export default function JobDetail() {
           ))}
         </View>
       </Card>
+      {j.keyProjects ? (
+        <Card>
+          <Text style={[text.eyebrow, { marginBottom: space.sm }]}>Key projects</Text>
+          <View style={{ gap: space.sm }}>
+            {j.keyProjects.map((k) => (
+              <View key={k} style={styles.point}>
+                <Ionicons name="star" size={16} color={colors.mustard} />
+                <Text style={[text.body, { flex: 1 }]}>{k}</Text>
+              </View>
+            ))}
+          </View>
+        </Card>
+      ) : null}
       <View style={{ flexDirection: 'row' }}>
         <Button label="See my work" icon="play" onPress={() => router.push('/work')} />
       </View>

@@ -1,15 +1,26 @@
-// Cinematic dark theme: deep black canvas, warm "REC" red accent.
+import { Platform } from 'react-native';
+
+// Warm editorial theme matched to the Canva portfolio:
+// cream paper, charcoal ink, mustard + burnt-orange accents,
+// serif italic headings and typewriter "timecode" labels.
 export const colors = {
-  bg: '#0B0B10',
-  surface: '#15151D',
-  surfaceHigh: '#1E1E29',
-  border: '#2A2A38',
-  text: '#F5F5F7',
-  muted: '#9A9AAD',
-  faint: '#5E5E70',
-  accent: '#FF3D5A',
-  accentSoft: '#3A1520',
-  success: '#34D399',
+  bg: '#F4EBDC',
+  surface: '#FBF6EC',
+  surfaceHigh: '#EFE3CD',
+  border: '#E2D3BA',
+  text: '#2B2622',
+  muted: '#76695C',
+  faint: '#A8998A',
+  accent: '#C4502E', // burnt orange (Contact page)
+  accentSoft: '#F3DCCF',
+  mustard: '#E2A84A', // Experience page
+  ink: '#3A3532', // dark title blocks
+  success: '#4E7A3A',
+};
+
+export const fonts = {
+  serif: Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia, "Times New Roman", serif' }),
+  mono: Platform.select({ ios: 'Courier', android: 'monospace', default: '"Courier New", Courier, monospace' }),
 };
 
 export const space = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 };

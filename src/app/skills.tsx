@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { Card, Chip, IconBadge, Screen, SectionHeader, text } from '../components/ui';
+import { Card, Chip, Glass, IconBadge, Screen, SectionHeader, text } from '../components/ui';
 import { skills, tools } from '../data/portfolio';
-import { colors, radius, space } from '../theme';
+import { colors, space } from '../theme';
 
 export default function Skills() {
   return (
@@ -9,12 +9,14 @@ export default function Skills() {
       <SectionHeader title="Software" />
       <View style={styles.tools}>
         {tools.map((t) => (
-          <View key={t.name} style={styles.tool}>
+          <Glass key={t.name} style={styles.toolCell}>
+          <View style={styles.tool}>
             <Text style={styles.toolAbbr}>{t.abbr}</Text>
             <Text style={[text.small, { textAlign: 'center' }]} numberOfLines={1}>
               {t.name}
             </Text>
           </View>
+          </Glass>
         ))}
       </View>
 
@@ -38,17 +40,8 @@ export default function Skills() {
 
 const styles = StyleSheet.create({
   tools: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  tool: {
-    width: '31.5%',
-    flexGrow: 1,
-    alignItems: 'center',
-    gap: space.xs,
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
-    paddingVertical: space.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
-  },
+  toolCell: { width: '31.5%', flexGrow: 1 },
+  tool: { alignItems: 'center', gap: space.xs, paddingVertical: space.md },
   toolAbbr: { color: colors.accent, fontSize: 22, fontWeight: '800' },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },

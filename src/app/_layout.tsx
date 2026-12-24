@@ -1,6 +1,8 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { colors } from '../theme';
+import { StyleSheet } from 'react-native';
+import { Glass } from '../components/glass';
+import { colors, fonts } from '../theme';
 
 export default function RootLayout() {
   return (
@@ -8,8 +10,9 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: colors.bg },
+          headerBackground: () => <Glass radius={0} intensity={70} style={StyleSheet.absoluteFill} />,
           headerTintColor: colors.accent,
-          headerTitleStyle: { color: colors.text, fontWeight: '700' },
+          headerTitleStyle: { color: colors.text, fontFamily: fonts.serif },
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: colors.bg },
@@ -22,7 +25,7 @@ export default function RootLayout() {
         <Stack.Screen name="skills" options={{ title: 'Skills & tools' }} />
         <Stack.Screen name="services" options={{ title: 'Services' }} />
       </Stack>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
     </>
   );
 }
